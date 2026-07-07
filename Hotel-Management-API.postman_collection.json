@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "4a7e94df-78b1-4f12-bb29-232187bf5d01",
+    "name": "Hotel Management System API",
+    "description": "Collection containing all required REST Endpoints for Hotel management operations validation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Dashboard Metrics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/dashboard",
+          "host": ["{{BASE_URL}}"],
+          "path": ["dashboard"]
+        }
+      }
+    },
+    {
+      "name": "Rooms Operations",
+      "item": [
+        {
+          "name": "Get All Rooms",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{BASE_URL}}/rooms", "host": ["{{BASE_URL}}"], "path": ["rooms"] }
+          }
+        },
+        {
+          "name": "Create Room",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"room_number\": \"101\",\n  \"room_type\": \"Standard\",\n  \"price\": 120.00,\n  \"status\": \"Available\"\n}"
+            },
+            "url": { "raw": "{{BASE_URL}}/rooms", "host": ["{{BASE_URL}}"], "path": ["rooms"] }
+          }
+        },
+        {
+          "name": "Update Room",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"room_number\": \"101\",\n  \"room_type\": \"Suite\",\n  \"price\": 250.00,\n  \"status\": \"Available\"\n}"
+            },
+            "url": { "raw": "{{BASE_URL}}/rooms/1", "host": ["{{BASE_URL}}"], "path": ["rooms", "1"] }
+          }
+        },
+        {
+          "name": "Delete Room",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{BASE_URL}}/rooms/1", "host": ["{{BASE_URL}}"], "path": ["rooms", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guests Operations",
+      "item": [
+        {
+          "name": "Get All Guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{BASE_URL}}/guests", "host": ["{{BASE_URL}}"], "path": ["guests"] }
+          }
+        },
+        {
+          "name": "Create Guest",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"phone\": \"555-0199\",\n  \"email\": \"jane.doe@example.com\",\n  \"address\": \"456 Elm St\"\n}"
+            },
+            "url": { "raw": "{{BASE_URL}}/guests", "host": ["{{BASE_URL}}"], "path": ["guests"] }
+          }
+        },
+        {
+          "name": "Update Guest",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Smith\",\n  \"phone\": \"555-9999\",\n  \"email\": \"jane.smith@example.com\",\n  \"address\": \"789 Oak Ave\"\n}"
+            },
+            "url": { "raw": "{{BASE_URL}}/guests/1", "host": ["{{BASE_URL}}"], "path": ["guests", "1"] }
+          }
+        },
+        {
+          "name": "Delete Guest",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{BASE_URL}}/guests/1", "host": ["{{BASE_URL}}"], "path": ["guests", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings Operations",
+      "item": [
+        {
+          "name": "Get All Bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{BASE_URL}}/bookings", "host": ["{{BASE_URL}}"], "path": ["bookings"] }
+          }
+        },
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guest_id\": 1,\n  \"room_id\": 1,\n  \"check_in\": \"2026-06-01\",\n  \"check_out\": \"2026-06-05\",\n  \"total_amount\": 480.00,\n  \"status\": \"Confirmed\"\n}"
+            },
+            "url": { "raw": "{{BASE_URL}}/bookings", "host": ["{{BASE_URL}}"], "path": ["bookings"] }
+          }
+        },
+        {
+          "name": "Update Booking",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guest_id\": 1,\n  \"room_id\": 1,\n  \"check_in\": \"2026-06-01\",\n  \"check_out\": \"2026-06-07\",\n  \"total_amount\": 720.00,\n  \"status\": \"Completed\"\n}"
+            },
+            "url": { "raw": "{{BASE_URL}}/bookings/1", "host": ["{{BASE_URL}}"], "path": ["bookings", "1"] }
+          }
+        },
+        {
+          "name": "Delete Booking",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{BASE_URL}}/bookings/1", "host": ["{{BASE_URL}}"], "path": ["bookings", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
